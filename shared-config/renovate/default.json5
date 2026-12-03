@@ -59,6 +59,10 @@
     {
       "groupName": "Houdini",
       "matchPackageNames": "houdini**"
+    },
+    {
+      "groupName": "Vite devtools",
+      "matchPackageNames": ["@vitejs/devtools*", "@sveltejs/vite-devtools-svelte"]
     }
     // {
     //   "groupName": "Svelte",
