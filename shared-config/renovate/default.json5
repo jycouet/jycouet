@@ -3,12 +3,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
   // Extend the base config
-  "extends": ["config:base", ":semanticCommitTypeAll(chore)"],
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
 
   // Some tuning that works well for my repos
   "automerge": false,
   "rangeStrategy": "replace",
-  "baseBranches": ["main"],
+  "baseBranchPatterns": ["main"],
 
   // For a nice dashboard
   "dependencyDashboardTitle": "📦 Dependency Dashboard",
@@ -22,9 +22,9 @@
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
 
-  // Avoid noise in the middle of the day
+  // One batch a week: fewer PRs, no lockfile conflicts between them
   "timezone": "Europe/Paris",
-  "schedule": ["after 10pm and before 6:00am"],
+  "schedule": ["before 6am on monday"],
 
   // "rebaseWhen": "behind-base-branch",
 
@@ -33,12 +33,6 @@
     {
       "matchPackageNames": ["remult", "firstly", "@kitql/*"],
       "minimumReleaseAge": "0 days"
-    },
-    // Let's update each patch for these libs
-    {
-      "matchUpdateTypes": ["patch"],
-      "enabled": false,
-      "excludePackageNames": ["@kitql", "@kitql/*", "remult", "firstly", "vite-plugin-stripper", "vite-plugin-kit-routes", "vite-plugin-watch-and-run"]
     },
     // Don't update these at minor level...
     {
@@ -51,7 +45,7 @@
       "matchDepTypes": ["devDependencies"],
       "prPriority": -1
     },
-    // Groupings
+    // Groupings: only for majors, the non-major rule below wins for minors and patches
     {
       "groupName": "Svelte-ux layerstack layerchart",
       "matchPackageNames": ["layerchart", "svelte-ux", "@layerstack/*"]
@@ -67,10 +61,20 @@
     {
       "groupName": "oxc",
       "matchPackageNames": ["oxfmt", "oxc-parser"]
-    }
+    },
     // {
     //   "groupName": "Svelte",
     //   "matchPackageNames": ["@sveltejs/**", "svelte"]
     // }
+    // All minors and patches in one weekly PR
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "non-major"
+    },
+    // Majors open only once ticked in the dashboard
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
   ]
 }
